@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HossieForge - Fullstack Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS is embedded here for a single-file solution */
+
+        :root {
+            /* Color Palette (Dark Theme) */
+            --clr-primary: #BB86FC; /* Light Purple - Popping accent */
+            --clr-secondary: #03DAC6; /* Teal/Cyan - Subtle accent */
+            --clr-background: #121212; /* Very Dark Gray */
+            --clr-surface: #1E1E1E; /* Slightly Lighter Dark Gray */
+            --clr-text-light: #E0E0E0; /* Off-White for body text */
+            --clr-text-dark: #A0A0A0; /* Muted text */
+            --clr-shadow: rgba(0, 0, 0, 0.5);
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- Global Styles & Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--clr-background);
+            color: var(--clr-text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
+        }
+
+        a {
+            color: var(--clr-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--clr-secondary);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* --- Navigation Bar (Fixed & Popping) --- */
+        header {
+            background-color: var(--clr-surface);
+            box-shadow: 0 4px 10px var(--clr-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        /* Logo Styling */
+        .logo {
+            font-size: 1.8em;
+            font-weight: 900;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05); /* Popping animation on hover */
+        }
+
+        .logo span {
+            color: var(--clr-primary); /* Accent color for the 'Forge' part */
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover span {
+            color: var(--clr-secondary);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        /* Animated Underline for Nav Links */
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--clr-primary);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section (Animated & Focused) --- */
+        #hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 90vh;
+            padding: 100px 0;
+            background-color: var(--clr-background);
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero-text h2 {
+            font-size: 1.8em;
+            color: var(--clr-primary);
+            margin-bottom: 20px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .hero-text p {
+            font-size: 1.1em;
+            color: var(--clr-text-dark);
+            margin-bottom: 40px;
+        }
+
+        /* Call-to-Action Button */
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--clr-primary);
+            color: var(--clr-background);
+            border-radius: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px var(--clr-shadow);
+            transition: background-color 0.3s, transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--clr-secondary);
+            transform: translateY(-3px); /* Pop up effect */
+        }
+
+        /* Profile Picture Frame */
+        .profile-pic-container {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--clr-primary), var(--clr-secondary));
+            padding: 5px; /* Creates the popping border effect */
+            box-shadow: 0 0 30px rgba(187, 134, 252, 0.4); /* Glowing effect */
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.5s ease;
+        }
+
+        .profile-pic-container:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            /* The image.jpg is used here. */
+            background-image: url("image.jpg"); 
+            background-size: cover;
+            background-position: center;
+            border: 5px solid var(--clr-surface); /* Inner border for depth */
+        }
+
+        /* --- Section Styling (For Scroll Reveal) --- */
+        section {
+            padding: 80px 0;
+            background-color: var(--clr-surface);
+            margin-top: 2px; /* Small separation visual */
+        }
+
+        section:nth-child(even) {
+            background-color: var(--clr-background);
+        }
+
+        h3 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--clr-primary);
+        }
+
+        /* Project Card Styling */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--clr-surface);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 8px 15px var(--clr-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid var(--clr-primary);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px); /* Pop up on hover */
+            box-shadow: 0 15px 25px var(--clr-shadow);
+            border-left-color: var(--clr-secondary);
+        }
+
+        .project-card h4 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: var(--clr-primary);
+        }
+
+        .project-card p {
+            color: var(--clr-text-dark);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background-color: var(--clr-surface);
+            border-top: 1px solid var(--clr-text-dark);
+            font-size: 0.9em;
+            color: var(--clr-text-dark);
+        }
+
+        /* --- Scroll Reveal Animations (Popping Up) --- */
+        /* Hidden state for elements before they are revealed */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        /* Revealed state */
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#hero" class="logo">Hossie<span>Forge</span></a>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="Akande-Hossanah-CV.pdf"
+                     download class="nav-cta-button">
+            Download CV
+</a>
+</li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contacts">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="container">
+        <div class="hero-text reveal">
+            <h1>Hi, I'm HossieForge.</h1>
+            <h2>A Fullstack Developer</h2>
+            <p>I forge robust, high-performance websites from concept to deployment. Specializing in creating seamless user experiences with a focus on cutting-edge technologies.</p>
+            <a href="#contact" class="cta-button">Let's Build Something</a>
+        </div>
+        
+        <div class="profile-pic-container reveal">
+            <div class="profile-pic" role="img" aria-label="HossieForge's Profile Picture"></div>
+</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container reveal">
+            <h3>About Me</h3>
+            <p style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1em; color: var(--clr-text-light);">
+                With a deep background in both front-end aesthetics and back-end logic, I thrive on solving complex problems. My philosophy is simple: build things that are beautiful, scalable, and maintainable. I’m always forging new skills to stay ahead of the curve.
+            </p>
+            </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h3 class="reveal">Featured Projects</h3>
+            <div class="projects-grid">
+                <div class="project-card reveal">
+                    <h4>The Forge API</h4>
+                    <p>A high-availability, microservices-based API for handling millions of requests per day. Built with Node.js and deployed on Kubernetes.</p>
+                    <a href="#" style="display: block; margin-top: 15px;">View Case Study &rarr;</a>
+                </div>
+
+                <div class="project-card reveal">
+                    <h4>Aura UI Library</h4>
+                    <p>A custom component library built with React and Styled Components to enforce design system consistency across large applications.</p>
+                    <a href="#" style="display: block; margin-top: 15px;">View Code &rarr;</a>
+                </div>
+
+                <div class="project-card reveal">
+                    <h4>Intelligent Scheduler</h4>
+                    <p>A fullstack application using Python (Django) for the back-end and Vue.js for the dynamic front-end scheduling interface.</p>
+                    <a href="#" style="display: block; margin-top: 15px;">View Demo &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container reveal" style="text-align: center;">
+            <h3>Get In Touch</h3>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">
+                Ready to forge your next big idea?
+            </p>
+            <a href="mailto:akandehossanah1@gmail.com" class="cta-button" style="background-color: var(--clr-secondary); color: var(--clr-background);">Send Me an Email</a>
+            <p style="margin-top: 30px; color: var(--clr-text-dark);">
+                Connect on <a href="https://www.facebook.com/share/1Ba7LBnAyp/" target="_blank">Facebook</a> | Check my work on <a href="https://github.com/Hossanah01" target="_blank">GitHub</a>
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 HossieForge. 
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150; // Offset for when the element should start appearing
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                } else {
+                    reveals[i].classList.remove("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        // Run on load in case elements are already in view
+        reveal();
+    </script>
+</body>
+</html>
